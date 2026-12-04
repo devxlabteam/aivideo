@@ -104,7 +104,7 @@ El grado frío lo pone el CSS, no ffmpeg, así que el clip se guarda neutro.
 1. **Guion storytelling** por protagonista (ver [narrativa-storytelling.md](narrativa-storytelling.md)):
    cada episodio es la historia de **una persona distinta**, no el texto fuente tal cual.
    `narracion.json` con el bloque `voice` de ElevenLabs.
-2. `set -a; source ~/.claude-work/.env; set +a` y `python3 bin/narrate.py <narracion.json> <dir>`
+2. `set -a; source tu .env; set +a` y `python3 bin/narrate.py <narracion.json> <dir>`
    → `voice.wav` + `timing.json`. Subir `voice.wav` a **−14** (el render suma, ver trampas).
 3. Escribir `index.html` a mano: pegar los `S[i]` de `timing.json`, un `<video>` por escena,
    los tweens. Más `hyperframes.json`, `meta.json`, `package.json`.

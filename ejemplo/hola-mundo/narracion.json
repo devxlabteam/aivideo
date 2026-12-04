@@ -1,0 +1,15 @@
+{
+  "slug": "hola-mundo",
+  "title": "Hola mundo — ejemplo aivideo",
+  "note": "Ejemplo mínimo. Usa voz LOCAL y gratis (Kokoro). Cámbiala a ElevenLabs si tienes la clave.",
+  "voice": {
+    "engine": "kokoro",
+    "id": "ef_dora"
+  },
+  "gap": 0.4,
+  "scenes": [
+    { "id": "intro",  "say": "Esto es aivideo: video montado por código, todo local." },
+    { "id": "punto1", "say": "La voz se transcribe, y sus marcas de tiempo son el montaje." },
+    { "id": "punto2", "say": "Editas un número en un archivo, y cambia cuándo aparece cada toma." }
+  ]
+}

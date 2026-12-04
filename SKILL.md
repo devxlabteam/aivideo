@@ -128,6 +128,11 @@ emporiopr), se usa ese documento para crear la publicación en el **Social Publi
 (`https://cloud.devxlab.com/social-publisher/posts/new`), una por video. Ver
 `references/publicacion-social.md`.
 
+> Nota: el Social Publisher es una **integración interna de DevXLab** y es
+> **opcional**. Si usas otro gestor de publicaciones (o ninguno), ignora este paso
+> o apunta el `publicacion.md` + cover a tu propia herramienta. El resto del
+> pipeline no depende de él.
+
 Un mismo material da tres cortes en carpetas separadas: **corto** (teaser ~3 min),
 **completo** (condensado ~7 min) y **detallado / full detail** (todas las etapas paso por
 paso, ~10-14 min, con divisores-capítulo numerados). El detallado se acompaña bien con la

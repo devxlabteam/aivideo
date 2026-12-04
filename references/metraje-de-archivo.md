@@ -9,13 +9,12 @@ de cine.
 
 ## Buscar
 
-La clave está en el `.env` del usuario (`~/.claude-work/.env` o `~/.claude-personal/.env`
-según la máquina) como **`PEXELS_API_TOKEN`** — es un token, no `PEXELS_API_KEY`; el header
+La clave vive en tu `.env` como **`PEXELS_API_TOKEN`** — es un token, no `PEXELS_API_KEY`; el header
 es `Authorization: <token>`. Para que la vea un proceso hijo hay que exportarla, no basta con
 `source`:
 
 ```bash
-set -a; source ~/.claude-personal/.env 2>/dev/null; set +a
+set -a; source .env 2>/dev/null; set +a
 ```
 
 **Pedir con `curl`, no con `urllib`**: la misma petición que `curl` resuelve con 200,

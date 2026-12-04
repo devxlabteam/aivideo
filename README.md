@@ -51,6 +51,9 @@ npx hyperframes render mi-video -o mi-video/renders/final.mp4 -q delivery
 Para voz **local gratis** en vez de ElevenLabs, usa `"engine": "kokoro"` en el
 `narracion.json` (ver [Requisitos](#requisitos)).
 
+¿Primera vez? Mira [`ejemplo/hola-mundo/`](ejemplo/hola-mundo/) — el proyecto más
+pequeño de punta a punta, que **renderiza sin claves ni servicios de pago**.
+
 ---
 
 ## Servicios y motores externos
@@ -170,6 +173,7 @@ aivideo/
 ├── bin/             # los scripts del pipeline (Python / shell / mjs)
 ├── plantilla/       # skins CSS reutilizables
 ├── assets/          # plantillas HTML base + helpers
+├── ejemplo/         # proyecto mínimo de punta a punta (hola-mundo)
 ├── README.md
 └── LICENSE
 ```

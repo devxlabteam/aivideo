@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es" data-resolution="landscape">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Hola mundo — ejemplo aivideo</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+:root{ --bg:#0b0b0f; --ink:#F3F5F7; --ink-soft:#9aa0a8; --accent:#E3A81B; --accent-ink:#F0C44A;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace; }
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Poppins","Inter",sans-serif;}
+#root{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg);}
+.scene{position:absolute;inset:0;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:0 160px;}
+.eyebrow{font-family:var(--mono);font-size:30px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:28px;}
+.rule{height:4px;width:220px;background:var(--accent);transform-origin:left center;margin-bottom:40px;}
+.h1{font-weight:800;font-size:112px;line-height:1.03;letter-spacing:-.02em;}
+.accent{color:var(--accent-ink);}
+.note{font-family:var(--mono);font-size:40px;line-height:1.5;color:var(--ink-soft);margin-top:36px;max-width:1300px;}
+#wipe{position:absolute;inset:0;z-index:700;pointer-events:none;overflow:hidden;}
+#wipe .bar{position:absolute;inset:0;background:var(--accent);}
+#fadeout{position:absolute;inset:0;z-index:800;background:#000;opacity:0;pointer-events:none;}
+</style>
+</head>
+<body>
+<!-- Resolución, tamaño y duración viven en #root. La duración (11.6) sale de timing.json. -->
+<div id="root" data-composition-id="hola-mundo" data-start="0" data-width="1920" data-height="1080" data-duration="11.6">
+
+  <!-- Escena 1 · intro  (timing.json: 0.0 → 3.2) -->
+  <div id="intro" class="scene clip" data-start="0" data-duration="3.2" data-track-index="1">
+    <div id="i-eye" class="eyebrow">AIVIDEO · EJEMPLO</div>
+    <div id="i-rule" class="rule"></div>
+    <div id="i-h" class="h1">Video montado<br>por <span class="accent">código</span></div>
+  </div>
+
+  <!-- Escena 2 · punto1  (3.6 → 7.4) -->
+  <div id="punto1" class="scene clip" data-start="3.6" data-duration="3.8" data-track-index="2">
+    <div id="p1-h" class="h1">La voz es<br>el <span class="accent">reloj</span></div>
+    <div id="p1-n" class="note">Se transcribe palabra por palabra, y esas marcas de tiempo son el montaje.</div>
+  </div>
+
+  <!-- Escena 3 · punto2  (7.8 → 11.6) -->
+  <div id="punto2" class="scene clip" data-start="7.8" data-duration="3.8" data-track-index="3">
+    <div id="p2-h" class="h1">Editas un <span class="accent">número</span></div>
+    <div id="p2-n" class="note">…y cambia cuándo aparece cada toma. Nada se arrastra.</div>
+  </div>
+
+  <div id="wipe"><div class="bar" data-layout-allow-overflow></div></div>
+  <div id="fadeout"></div>
+
+  <!-- VOZ (opcional): genera voice.wav con bin/narrate.py y descomenta esto.
+       Entonces la duración de #root y los data-start deben salir de timing.json.
+  <audio id="voice" src="voice.wav" data-start="0" data-duration="11.6" data-track-index="90" data-volume="1"></audio>
+  -->
+</div>
+
+<script>
+(function(){
+  var tl = gsap.timeline({paused:true});
+  var IN = "power3.out";
+  function rise(s,t){ tl.fromTo(s,{y:48,opacity:0},{y:0,opacity:1,duration:.6,ease:IN},t); }
+  function slideW(s,t){ tl.fromTo(s,{scaleX:0},{scaleX:1,duration:.5,ease:"expo.out"},t); }
+
+  // Escena 1
+  rise("#i-eye",0.2); slideW("#i-rule",0.35); rise("#i-h",0.55);
+  // Escena 2
+  rise("#p1-h",3.8); rise("#p1-n",4.2);
+  // Escena 3
+  rise("#p2-h",8.0); rise("#p2-n",8.4);
+
+  // Wipe entre escenas (barra que cruza en los cortes).
+  // La barra arranca fuera de pantalla; immediateRender:false evita que el
+  // seek la pinte antes de tiempo.
+  gsap.set("#wipe .bar",{xPercent:-101});
+  [3.6,7.8].forEach(function(t){
+    tl.fromTo("#wipe .bar",{xPercent:-101},{xPercent:0,duration:.26,ease:"power2.in",immediateRender:false},t-0.30);
+    tl.fromTo("#wipe .bar",{xPercent:0},{xPercent:101,duration:.30,ease:"power2.out",immediateRender:false},t+0.02);
+  });
+
+  // Fundido final
+  tl.to("#fadeout",{opacity:1,duration:.6,ease:"power1.in"},11.6-0.6);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["hola-mundo"] = tl;
+})();
+</script>
+</body>
+</html>

@@ -67,7 +67,7 @@ def generate(voice, text, dest):
         import urllib.request
         api_key = os.environ.get("ELEVENLABS_API_KEY")
         if not api_key:
-            raise RuntimeError("ELEVENLABS_API_KEY not set (source ~/.claude-work/.env)")
+            raise RuntimeError("ELEVENLABS_API_KEY not set (export it or add it to your .env)")
         payload = json.dumps({
             "text": text,
             "model_id": voice.get("model_id", "eleven_multilingual_v2"),

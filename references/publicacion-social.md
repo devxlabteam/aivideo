@@ -45,7 +45,12 @@ toma (mismo Chrome que `assets/capture.mjs`; esperar `document.fonts.status==="l
 las imágenes carguen antes de capturar). Para otras series ver `portadas.md` (`bin/cover.py`,
 ComfyUI).
 
-## 3 · Social Publisher de DevXLab (solo cuando lo pidan)
+## 3 · Social Publisher de DevXLab (interno · opcional · solo cuando lo pidan)
+
+> Esta sección describe una **herramienta interna de DevXLab**. Es **opcional**: si
+> no la usas, quédate con el `publicacion.md` + cover (secciones 1 y 2) y publícalos
+> con tu propio gestor. Las claves `SOCIAL_PUBLISHER_KEY_<COMPANIA>` son privadas y no
+> vienen en este repo.
 
 Se dispara cuando el usuario diga **«crea entrada en social publisher en \<compañía\>»**
 (p. ej. emporiopr). Por **cada** video se crea **un** post, siempre como **borrador**
@@ -53,7 +58,7 @@ Se dispara cuando el usuario diga **«crea entrada en social publisher en \<comp
 
 **API REST.** Base `https://cloud.devxlab.com/social-publisher/api/v1`. La clave es **por
 compañía**: `SOCIAL_PUBLISHER_KEY_<COMPANIA>` (p. ej. `SOCIAL_PUBLISHER_KEY_EMPORIO`,
-`..._TONYLOPEZ`, `..._BENDECIDOS`, `..._DEVXLAB`), ya en `~/.claude-work/.env` (sin `export` →
+`..._TONYLOPEZ`, `..._BENDECIDOS`, `..._DEVXLAB`), ya en `tu .env` (sin `export` →
 `set -a; source` antes). **No** hay un `SOCIAL_PUBLISHER_KEY` genérico (da 401 «llave no
 válida»). Para no exponer la clave en argv/logs, pásala por archivo de config de curl (`-K`,
 chmod 600) en vez de `-H`:

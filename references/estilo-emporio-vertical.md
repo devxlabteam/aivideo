@@ -36,7 +36,7 @@ Nunca se escribe un tiempo a mano. Tres archivos por corto en `fuentes/<serie>/<
 
 ```bash
 # Voz por defecto (ElevenLabs): la key va en el .env SIN export -> set -a.
-set -a; source ~/.claude-work/.env; set +a
+set -a; source tu .env; set +a
 python3 bin/narrate.py    fuentes/<serie>/<slug>/narracion.json fuentes/<serie>/<slug>/
 python3 fuentes/<serie>/centrar.py    <slug>      # reescribe las "y" de visual.json
 python3 fuentes/<serie>/medir_velo.py <slug> --aplicar

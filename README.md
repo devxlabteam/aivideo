@@ -13,6 +13,12 @@ El método (los estilos, las reglas de composición, las recetas) vive en
 [`SKILL.md`](SKILL.md) y [`references/`](references/). Los scripts, en
 [`bin/`](bin/).
 
+## Video
+
+[![aivideo — video montado por código](https://img.youtube.com/vi/y-IgMCS8zgc/maxresdefault.jpg)](https://www.youtube.com/watch?v=y-IgMCS8zgc)
+
+▶️ **Explainer (~1 min)**, hecho con el propio toolkit: [youtube.com/watch?v=y-IgMCS8zgc](https://www.youtube.com/watch?v=y-IgMCS8zgc)
+
 ---
 
 ## Coste (lo primero)

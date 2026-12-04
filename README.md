@@ -183,3 +183,7 @@ aivideo/
 ## Licencia
 
 MIT — ver [LICENSE](LICENSE).
+
+---
+
+Hecho en **DevXLab**.

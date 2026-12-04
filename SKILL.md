@@ -123,15 +123,7 @@ cortos no aplica. Ver `references/guia-companion.md`.
 **Entregable estándar de TODO video (corto o completo):** en su carpeta va un documento de
 publicación `publicacion.md` con **título**, **detalles** (caption lista para redes) y
 **etiquetas** (sin `#`, separadas por coma), más una **imagen de cover**. Se hace siempre, sin
-que lo pidan. Cuando el usuario diga «crea entrada en social publisher en \<compañía\>» (p. ej.
-emporiopr), se usa ese documento para crear la publicación en el **Social Publisher de DevXLab**
-(`https://cloud.devxlab.com/social-publisher/posts/new`), una por video. Ver
-`references/publicacion-social.md`.
-
-> Nota: el Social Publisher es una **integración interna de DevXLab** y es
-> **opcional**. Si usas otro gestor de publicaciones (o ninguno), ignora este paso
-> o apunta el `publicacion.md` + cover a tu propia herramienta. El resto del
-> pipeline no depende de él.
+que lo pidan. Ver `references/publicacion-social.md`.
 
 Un mismo material da tres cortes en carpetas separadas: **corto** (teaser ~3 min),
 **completo** (condensado ~7 min) y **detallado / full detail** (todas las etapas paso por

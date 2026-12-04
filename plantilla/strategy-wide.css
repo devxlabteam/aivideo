@@ -1,0 +1,129 @@
+/* Ink, bone and brass in 16:9. Same identity as estilo-estrategia.css, laid out
+   for a full-length horizontal video: League Gothic headlines, Source Code Pro
+   labels, faint notebook lines instead of the technical grid. */
+:root {
+  --ink: #14161a;
+  --ink-2: #1c1f25;
+  --brass: #c9a227;
+  --brass-soft: #a88a2a;
+  --bone: #e8e4dc;
+  --muted: #b3aea4;
+  --lines: rgba(232, 228, 220, 0.05);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: var(--ink); color: var(--bone);
+  font-family: "Source Code Pro", monospace;
+}
+.scene {
+  position: absolute; top: 0; left: 0;
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: var(--ink);
+}
+.lines {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--lines) 1px, transparent 1px);
+  background-size: 100% 64px;
+}
+.eyebrow {
+  position: absolute; left: 140px; top: 112px;
+  font-size: 24px; font-weight: 600; letter-spacing: 0.24em;
+  text-transform: uppercase; color: var(--brass);
+}
+.rule {
+  position: absolute; left: 140px; top: 166px; width: 1640px; height: 2px;
+  background: var(--brass); transform-origin: left center;
+}
+.accent { color: var(--brass); }
+.ghost {
+  position: absolute; font-family: "League Gothic", sans-serif;
+  font-size: 760px; line-height: 1; color: var(--brass); opacity: 0.07;
+  white-space: nowrap; pointer-events: none;
+}
+.col {
+  position: absolute; left: 140px; width: 1640px;
+  display: flex; flex-direction: column; gap: 34px;
+}
+.h1 {
+  font-family: "League Gothic", sans-serif; font-weight: 400;
+  font-size: 150px; line-height: 0.94; color: var(--bone);
+}
+.h1.giant { font-size: 210px; line-height: 0.9; }
+.note {
+  max-width: 1300px; font-size: 36px; line-height: 1.5; color: var(--muted);
+  border-left: 4px solid var(--brass); padding-left: 28px;
+}
+.item { display: flex; gap: 34px; align-items: flex-start; }
+.item .mark {
+  flex: none; width: 46px; height: 6px; margin-top: 44px; background: var(--brass);
+}
+.item .text {
+  font-family: "League Gothic", sans-serif; font-size: 88px; line-height: 1.02;
+  color: var(--bone);
+}
+/* question scenes: big numeral on the left, question and notes on the right */
+.qnum {
+  position: absolute; left: 120px; top: 236px;
+  font-family: "League Gothic", sans-serif; font-size: 460px; line-height: 1;
+  color: var(--brass);
+}
+.qcol {
+  position: absolute; left: 640px; top: 250px; width: 1140px;
+  display: flex; flex-direction: column; gap: 40px;
+}
+.qcol .h1 { font-size: 118px; line-height: 0.96; }
+.qcol .note { max-width: 1100px; font-size: 34px; }
+.rail {
+  position: absolute; left: 140px; right: 140px; bottom: 84px;
+  display: flex; gap: 14px;
+}
+.rail i { flex: 1; height: 6px; background: rgba(232, 228, 220, 0.14); }
+.rail i.done { background: var(--brass-soft); }
+.rail i.now { background: var(--brass); }
+/* example scenes: a horizontal chain of steps */
+.steps {
+  position: absolute; left: 140px; width: 1640px; top: 520px;
+  display: grid; gap: 22px;
+}
+.step { border-top: 4px solid var(--brass); padding-top: 24px; }
+.step .k { font-size: 22px; font-weight: 600; letter-spacing: 0.16em; color: var(--brass-soft); }
+.step .t {
+  margin-top: 10px; font-family: "League Gothic", sans-serif; font-size: 66px;
+  line-height: 1; color: var(--bone);
+}
+.steps-note { position: absolute; left: 140px; top: 860px; }
+/* photo scenes: full-bleed image, text column over a scrim from the left */
+.photo { position: absolute; inset: 0; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-scrim {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 1380px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(20,22,26,0.94) 0%, rgba(20,22,26,0.86) 48%, rgba(20,22,26,0) 100%);
+}
+.with-photo .col { width: 900px; }
+.with-photo .note { max-width: 860px; }
+.with-photo .rule { width: 900px; }
+.with-photo .h1 { text-shadow: 0 6px 36px rgba(0,0,0,0.5); }
+.with-gfx .col { width: 760px; }
+.with-gfx .note { max-width: 740px; }
+.with-gfx .rule { width: 760px; }
+.with-gfx .item .text { font-size: 76px; }
+/* phone-shaped frame holding the original clip */
+.device {
+  position: absolute; border-radius: 54px; padding: 14px;
+  background: linear-gradient(160deg, #3a3d44, #16181c 60%);
+  box-shadow: 0 40px 90px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(232,228,220,0.10);
+}
+.device-screen {
+  position: absolute; inset: 14px; border-radius: 42px; overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 30%, #23262d, #0d0f12 70%);
+}
+.device-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.device-notch {
+  position: absolute; left: 50%; top: 26px; width: 34%; height: 26px; transform: translateX(-50%);
+  border-radius: 999px; background: #0c0d10;
+}
+.with-device .col { width: 1040px; }
+.with-device .note { max-width: 1000px; }
+.with-device .rule { width: 1040px; }
+#cover { position: absolute; inset: 0; background: var(--ink); opacity: 0; z-index: 900; }

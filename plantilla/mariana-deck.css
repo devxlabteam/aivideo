@@ -1,0 +1,117 @@
+      /* Estilo Mariana DECK, horizontal 1920x1080. Rectangular, calcado al deck que el
+         propio prototipo muestra en pantalla: secciones numeradas con regla, tarjetas de
+         borde fino con header en mayusculas violeta, flujos de chips con flechas, tags.
+         Menos circular. Inter cuerpo, Outfit para kickers y rotulos. Paleta Mariana. */
+      :root {
+        --violet: #6429D0;
+        --violet-strong: #5219B5;   /* texto pequeno / hover: AA sobre claro */
+        --violet-tint: #A78BE8;
+        --line: #E4E0F0;            /* borde de tarjeta */
+        --panel: #EFEDF6;           /* panel / callout bg */
+        --ink: #1A1C1E;
+        --slate: #6F6A7A;
+        --paper: #F6F4FA;           /* fondo de pagina off-white violaceo */
+        --surface: #FFFFFF;         /* tarjetas */
+        --amber: #FBBF24;
+        /* alias de los tokens que el generador (builders legacy) referencia por nombre */
+        --teal: #6429D0;
+        --teal-mid: #A78BE8;
+        --teal-pale: #DFDAEA;
+        --frame: #CFC8E0;
+        --land: #E8E4F2;
+        --ink-soft: #6F6A7A;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: var(--paper); color: var(--ink); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--paper);
+              font-family: "Inter", sans-serif; }
+
+      .scene { position: absolute; inset: 0; overflow: hidden; background: var(--paper); }
+      .overlay { position: absolute; inset: 0; background: transparent; }
+      .abs { position: absolute; }
+
+      .eyebrow { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--violet-strong); }
+      .h1 { font-weight: 700; font-size: 120px; line-height: 1.08; letter-spacing: -0.02em; color: var(--ink); }
+      .h2 { font-weight: 700; font-size: 68px; line-height: 1.12; letter-spacing: -0.01em; color: var(--ink); }
+      .teal { color: var(--violet); }               /* nombre heredado del generador = acento */
+      .lead { font-weight: 400; font-size: 30px; line-height: 1.45; color: var(--slate); }
+      .lead .teal, .lead b { color: var(--ink); font-weight: 600; }
+      .note { font-weight: 400; line-height: 1.45; color: var(--slate); margin-bottom: 20px; }
+      .note .teal { color: var(--violet-strong); font-weight: 600; }
+      .box { background: var(--panel); border-left: 5px solid var(--violet); padding: 24px 30px; font-weight: 500;
+             line-height: 1.4; color: var(--ink); margin-top: 12px; border-radius: 8px; }
+      .box .teal { color: var(--violet-strong); font-weight: 700; }
+
+      /* metraje: a sangre, sin grado (la app/deck ya estan en marca) */
+      .footage { position: absolute; overflow: hidden; }
+      .footage .drift { position: absolute; inset: 0; }
+      .footage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+      /* chips / tags */
+      .chip { display: inline-block; font-family: "Outfit", sans-serif; font-weight: 600; font-size: 24px; padding: 9px 22px;
+              border-radius: 999px; background: var(--surface); border: 1.5px solid var(--line); color: var(--slate);
+              margin: 0 12px 12px 0; }
+      .chip.pale { background: var(--panel); color: var(--ink); border-color: transparent; }
+
+      /* kicker de seccion + regla (como "02 La idea de Mariana") */
+      .deck-kicker { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 40px; color: var(--violet); letter-spacing: 0.02em; }
+      .deck-rule { height: 2px; background: var(--line); transform-origin: 0 50%; }
+
+      /* flujo de chips con flechas */
+      .flow-chip { display: flex; align-items: center; justify-content: center; text-align: center; height: 96px; padding: 0 26px;
+                   background: var(--surface); border: 2px solid var(--line); border-radius: 14px; font-weight: 600; font-size: 32px;
+                   color: var(--ink); box-shadow: 0 10px 30px rgba(26,28,30,0.05); }
+      .flow-chip.hl { border-color: var(--violet); color: var(--violet-strong); }
+      .flow-chip .teal { color: var(--violet-strong); }
+      .flow-arrow { display: flex; align-items: center; justify-content: center; height: 60px; font-size: 44px; color: var(--slate); font-weight: 400; }
+
+      /* tarjeta de modulo (borde + header en mayusculas) */
+      .deck-card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 26px 30px; overflow: hidden;
+                   box-shadow: 0 12px 34px rgba(26,28,30,0.05); }
+      .deck-card.dark { background: var(--violet); border-color: var(--violet); }
+      .deck-card-h { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 0.12em; text-transform: uppercase;
+                     color: var(--violet); margin-bottom: 14px; }
+      .deck-card.dark .deck-card-h { color: #E7DBFF; }
+      .deck-card-b { font-weight: 400; font-size: 27px; line-height: 1.4; color: var(--slate); }
+      .deck-card-b .teal { color: var(--violet-strong); font-weight: 600; }
+      .deck-card.dark .deck-card-b { color: #F1EBFF; }
+      .deck-card.dark .deck-card-b .teal { color: #FFFFFF; font-weight: 700; }
+
+      /* pantalla completa: chip de seccion arriba + caption inferior */
+      .deck-chip { display: inline-flex; align-items: center; font-family: "Outfit", sans-serif; font-weight: 600; font-size: 22px;
+                   letter-spacing: 0.10em; text-transform: uppercase; color: var(--surface); background: var(--violet);
+                   padding: 12px 24px; border-radius: 999px; box-shadow: 0 10px 30px rgba(100,41,208,0.30); }
+      .deck-caption { background: var(--surface); border-left: 5px solid var(--violet); border-radius: 10px; padding: 22px 28px;
+                      font-weight: 600; font-size: 34px; line-height: 1.3; color: var(--ink); box-shadow: 0 24px 60px rgba(26,28,30,0.16); }
+      .deck-caption .teal { color: var(--violet-strong); }
+
+      /* cuadricula simple (tipo grid del generador) */
+      .cell { position: absolute; background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; display: flex;
+              align-items: center; padding: 0 28px; font-weight: 600; font-size: 30px; line-height: 1.2; color: var(--ink);
+              box-shadow: 0 10px 28px rgba(26,28,30,0.05); }
+      .cell.dark { background: var(--violet); color: var(--surface); border-color: var(--violet); }
+      .cell.dark .teal { color: #FFFFFF; text-decoration: underline; text-underline-offset: 6px; }
+      .cell .cross { position: absolute; left: 20px; right: 20px; top: 50%; height: 6px; background: var(--violet); transform: scaleX(0); transform-origin: 0 50%; }
+
+      /* cifra grande (count) */
+      .bignum { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 260px; line-height: 1.1; letter-spacing: -0.03em; color: var(--violet); }
+      .dot { position: absolute; border-radius: 3px; background: var(--violet); }   /* cuadrado, no circulo */
+      .legend { font-size: 28px; color: var(--ink); display: flex; align-items: center; gap: 16px; }
+      .legend i { display: inline-block; width: 22px; height: 22px; border-radius: 4px; }
+
+      /* ventana del navegador (para los "puntos" donde enmarco la app) */
+      .window { position: absolute; background: var(--surface); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(26,28,30,0.20); }
+      .winbar { height: 42px; background: var(--panel); display: flex; align-items: center; gap: 10px; padding-left: 20px; }
+      .winbar i { width: 12px; height: 12px; border-radius: 50%; background: var(--line); }
+      .step { position: absolute; display: flex; align-items: flex-start; gap: 22px; }
+      .step .k { flex: none; width: 56px; height: 56px; border-radius: 12px; background: var(--violet); color: var(--surface);
+                 font-family: "Outfit", sans-serif; font-weight: 700; font-size: 24px; display: flex; align-items: center; justify-content: center; }
+      .step .t { font-weight: 600; font-size: 33px; line-height: 1.25; color: var(--ink); padding-top: 8px; }
+      .step .t .teal { color: var(--violet-strong); }
+
+      /* transicion: dos barras que barren */
+      #wipe { position: absolute; inset: 0; z-index: 700; pointer-events: none; overflow: hidden; }
+      #wipe .bar-w { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; }
+      #wipe-b { background: var(--violet-tint); }
+      #wipe-a { background: var(--violet); }
+      #fadeout { position: absolute; inset: 0; z-index: 800; background: var(--paper); opacity: 0; pointer-events: none; }

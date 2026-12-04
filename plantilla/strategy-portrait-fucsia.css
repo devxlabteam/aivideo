@@ -1,0 +1,64 @@
+/* Ink, bone and fuchsia for narrated vertical shorts built by full_video.py.
+   Graphics and photo subjects live in the upper half; the text column sits in the
+   lower half but above y≈1536, where the Shorts interface covers the frame. */
+:root {
+  --ink: #14161a;
+  --ink-2: #1c1f25;
+  --brass: #ff4fa3;
+  --brass-soft: #d6317f;
+  --bone: #e8e4dc;
+  --muted: #b3aea4;
+  --lines: rgba(232, 228, 220, 0.05);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1080px; height: 1920px; overflow: hidden;
+  background: var(--ink); color: var(--bone);
+  font-family: "Source Code Pro", monospace;
+}
+.scene { position: absolute; top: 0; left: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+.lines {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--lines) 1px, transparent 1px);
+  background-size: 100% 72px;
+}
+.eyebrow {
+  position: absolute; left: 84px; top: 1010px; width: 912px;
+  font-size: 26px; font-weight: 600; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--brass);
+}
+.rule { position: absolute; left: 84px; top: 1060px; width: 912px; height: 2px; background: var(--brass); transform-origin: left center; }
+.accent { color: var(--brass); }
+.ghost {
+  position: absolute; font-family: "League Gothic", sans-serif; font-size: 560px; line-height: 1;
+  color: var(--brass); opacity: 0.07; white-space: nowrap; pointer-events: none;
+}
+.col { position: absolute; left: 84px; width: 912px; display: flex; flex-direction: column; gap: 30px; }
+.h1 { font-family: "League Gothic", sans-serif; font-weight: 400; font-size: 132px; line-height: 0.92; color: var(--bone); }
+.h1.giant { font-size: 176px; line-height: 0.9; }
+.note { font-size: 36px; line-height: 1.45; color: var(--muted); border-left: 4px solid var(--brass); padding-left: 26px; }
+.item { display: flex; gap: 28px; align-items: flex-start; }
+.item .mark { flex: none; width: 40px; height: 6px; margin-top: 34px; background: var(--brass); }
+.item .text { font-family: "League Gothic", sans-serif; font-size: 72px; line-height: 1.0; color: var(--bone); }
+/* photo scenes: full-bleed photo, dark scrim rising from the bottom behind the text */
+.photo { position: absolute; inset: 0; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* the eyebrow sits at y=1010: the scrim has to be opaque by then, not only lower down */
+.photo-scrim {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 1200px; pointer-events: none;
+  background: linear-gradient(rgba(20,22,26,0), rgba(20,22,26,0.90) 25%, rgba(20,22,26,0.97) 45%);
+}
+.with-photo .h1 { text-shadow: 0 6px 36px rgba(0,0,0,0.55); }
+/* the source clip inside a phone-shaped frame, at the top of the frame */
+.device {
+  position: absolute; border-radius: 54px; padding: 14px;
+  background: linear-gradient(160deg, #3a3d44, #16181c 60%);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(232, 228, 220, 0.10);
+}
+.device-screen {
+  position: absolute; inset: 14px; border-radius: 42px; overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 30%, #23262d, #0d0f12 70%);
+}
+.device-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.device-notch { position: absolute; left: 50%; top: 26px; width: 34%; height: 26px; transform: translateX(-50%); border-radius: 999px; background: #0c0d10; }
+#cover { position: absolute; inset: 0; background: var(--ink); opacity: 0; z-index: 900; }

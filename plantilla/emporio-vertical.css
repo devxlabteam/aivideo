@@ -1,0 +1,116 @@
+/* Emporio en vertical. Mismo contrato de clases que estilo.css (el que escribe
+   generar.py), con la paleta de la serie Emporio: negro y mostaza de marca,
+   tomada de completos/emporiopr/presencia-digital.
+
+   Las cajas de texto viven entre y=250 y y=1500: debajo de 1536 la interfaz de
+   Shorts y de Reels tapa el cuadro. */
+:root {
+  --papel: #000000;
+  --papel-2: #141414;
+  --tinta: #E3A81B;
+  --tinta-suave: #9C7A14;
+  --tinta-clara: #F0C44A;
+  --grafito: #E6E8EA;
+  --apagado: #8B9199;
+  --rojo: #F85149;
+  --rejilla: rgba(227, 168, 27, 0.07);
+  --linea: rgba(227, 168, 27, 0.24);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1080px; height: 1920px; overflow: hidden;
+  background: var(--papel); color: var(--grafito);
+  font-family: "Space Mono", monospace;
+}
+.escena {
+  position: absolute; top: 0; left: 0;
+  width: 1080px; height: 1920px; overflow: hidden;
+  background: var(--papel);
+}
+.rejilla {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--rejilla) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rejilla) 1px, transparent 1px);
+  background-size: 90px 90px;
+}
+.rotulo {
+  position: absolute; left: 84px;
+  font-size: 27px; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--tinta);
+}
+h1 {
+  position: absolute; left: 84px; width: 912px;
+  font-family: "Oswald", sans-serif; font-weight: 600;
+  font-size: 128px; line-height: 0.98; letter-spacing: -0.015em;
+  color: var(--grafito);
+}
+.gigante {
+  position: absolute; left: 84px; width: 912px;
+  font-family: "Oswald", sans-serif; font-weight: 700;
+  font-size: 164px; line-height: 0.94; letter-spacing: -0.02em;
+  color: var(--tinta);
+}
+.cuerpo {
+  position: absolute; left: 84px; width: 912px;
+  font-size: 40px; line-height: 1.45; color: var(--apagado);
+}
+.regla {
+  position: absolute; left: 84px; height: 3px;
+  background: var(--tinta); transform-origin: left center;
+}
+.azul { color: var(--tinta); }
+.fantasma {
+  position: absolute; font-family: "Oswald", sans-serif; font-weight: 700;
+  font-size: 400px; color: var(--tinta); opacity: 0.07;
+  white-space: nowrap; pointer-events: none;
+}
+/* listas: en estos cortos el "num" lleva una marca, no un numero */
+.fila {
+  position: absolute; left: 84px; width: 912px;
+  display: flex; align-items: baseline; gap: 32px;
+}
+.fila .num {
+  font-size: 40px; font-weight: 700; color: var(--tinta);
+  width: 62px; letter-spacing: 0.08em;
+}
+.fila .txt {
+  font-family: "Oswald", sans-serif; font-weight: 500;
+  font-size: 68px; line-height: 1.1; color: var(--grafito);
+}
+.bloque {
+  position: absolute; left: 84px; width: 912px;
+  background: var(--papel-2); border: 3px solid var(--linea);
+  padding: 46px 52px; font-size: 38px; line-height: 1.55; color: var(--grafito);
+}
+.bloque .pide { color: var(--tinta); font-weight: 700; }
+#tapa { position: absolute; inset: 0; background: var(--papel); opacity: 0; z-index: 90; }
+
+.plato {
+  position: absolute; left: 84px; width: 912px;
+  overflow: hidden; border: 3px solid var(--linea);
+  background: var(--papel-2);
+}
+.plato img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.plato .pie {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 18px 26px; font-size: 24px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--papel);
+  background: rgba(227, 168, 27, 0.92);
+}
+.plato .lienzo, .plato .lienzo svg { width: 100%; height: 100%; display: block; }
+
+/* Foto a sangre con velo. La imagen sustituye a la rejilla y el velo negro la baja
+   hasta que el texto lee. Sobre foto el cuerpo sube a --grafito: el gris apagado
+   no aguanta una textura debajo. */
+.foto { position: absolute; inset: 0; overflow: hidden; }
+.foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.velo { position: absolute; inset: 0; background: var(--papel); pointer-events: none; }
+.con-foto h1,
+.con-foto .gigante,
+.con-foto .rotulo,
+.con-foto .fila .txt { text-shadow: 0 6px 38px rgba(0, 0, 0, 0.72); }
+.con-foto .cuerpo {
+  color: var(--grafito); text-shadow: 0 4px 26px rgba(0, 0, 0, 0.85);
+}
+.con-foto .bloque { background: rgba(0, 0, 0, 0.74); }

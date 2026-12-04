@@ -1,0 +1,142 @@
+/* Estilo "consola" para el formato charla (bin/full_video.py) — horizontal 1920x1080.
+   Misma retícula y mismos nombres de clase que strategy-wide.css (el generador no cambia),
+   re-skineada a la familia terminal de consola-wide.css: lienzo casi negro, rótulos mono
+   en mayúscula, titulares Poppins en hueso frío con la palabra clave en verde terminal,
+   regla y acentos verdes, rojo para lo negativo, y el marco de teléfono a la derecha con
+   el clip original dentro. */
+:root {
+  --paper: #0B0D10;      /* lienzo casi negro */
+  --panel: #14171C;      /* tarjeta elevada */
+  --frame: #2A2F37;      /* bordes / líneas apagadas */
+  --teal: #3FB950;       /* verde terminal: rellenos, regla, acento fuerte */
+  --teal-ink: #56D364;   /* verde claro: texto/acento sobre oscuro (AA) */
+  --teal-mid: #238636;   /* verde medio: bordes de estado */
+  --teal-pale: #14301E;  /* verde muy oscuro: fondos de estado */
+  --ink: #E6E8EA;        /* texto principal (hueso frío) */
+  --ink-soft: #8B9199;   /* texto secundario / rótulos mono */
+  --red: #F85149;        /* estado roto / negativo */
+  --lines: rgba(86, 211, 100, 0.04);
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: var(--paper); color: var(--ink);
+  font-family: "Poppins", "Inter", sans-serif;
+}
+.scene {
+  position: absolute; top: 0; left: 0;
+  width: 1920px; height: 1080px; overflow: hidden;
+  background: var(--paper);
+}
+/* retícula tenue tipo editor en lugar del renglón de cuaderno */
+.lines {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--lines) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--lines) 1px, transparent 1px);
+  background-size: 100% 60px, 60px 100%;
+}
+/* rótulo mono en mayúsculas, estilo terminal — la firma del estilo */
+.eyebrow {
+  position: absolute; left: 140px; top: 112px;
+  font-family: var(--mono); font-size: 22px; font-weight: 500; letter-spacing: 0.30em;
+  text-transform: uppercase; color: var(--ink-soft);
+}
+.rule {
+  position: absolute; left: 140px; top: 162px; width: 1040px; height: 2px;
+  background: var(--teal); transform-origin: left center;
+}
+.accent { color: var(--teal-ink); }
+.ghost {
+  position: absolute; font-family: "League Gothic", sans-serif;
+  font-size: 700px; line-height: 1; color: var(--teal); opacity: 0.06;
+  white-space: nowrap; pointer-events: none;
+}
+.col {
+  position: absolute; left: 140px; width: 1040px;
+  display: flex; flex-direction: column; gap: 30px;
+}
+.h1 {
+  font-family: "Poppins", sans-serif; font-weight: 700;
+  font-size: 92px; line-height: 1.04; letter-spacing: -0.02em; color: var(--ink);
+}
+.h1.giant { font-size: 148px; line-height: 0.98; letter-spacing: -0.03em; }
+.note {
+  max-width: 1000px; font-family: var(--mono); font-size: 32px; line-height: 1.5;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--teal); padding-left: 26px;
+}
+.note .accent { color: var(--teal-ink); font-weight: 600; }
+.item { display: flex; gap: 28px; align-items: flex-start; }
+.item .mark {
+  flex: none; width: 40px; height: 6px; margin-top: 34px; background: var(--teal);
+}
+.item .text {
+  font-family: "Poppins", sans-serif; font-weight: 600; font-size: 62px; line-height: 1.08;
+  color: var(--ink);
+}
+.item .text .accent { color: var(--teal-ink); }
+/* question scenes: numeral grande verde a la izquierda, pregunta y notas a la derecha */
+.qnum {
+  position: absolute; left: 130px; top: 250px;
+  font-family: "Poppins", sans-serif; font-weight: 700; font-size: 380px; line-height: 1;
+  color: var(--teal); opacity: 0.9;
+}
+.qcol {
+  position: absolute; left: 700px; top: 260px; width: 1080px;
+  display: flex; flex-direction: column; gap: 36px;
+}
+.qcol .h1 { font-size: 92px; line-height: 1.0; }
+.qcol .note { max-width: 1040px; font-size: 30px; }
+.rail {
+  position: absolute; left: 140px; right: 140px; bottom: 84px;
+  display: flex; gap: 14px;
+}
+.rail i { flex: 1; height: 6px; border-radius: 3px; background: rgba(230, 232, 234, 0.12); }
+.rail i.done { background: var(--teal-mid); }
+.rail i.now { background: var(--teal); }
+/* example scenes: cadena horizontal de pasos tipo editor */
+.steps {
+  position: absolute; left: 140px; width: 1640px; top: 520px;
+  display: grid; gap: 22px;
+}
+.step { border-top: 3px solid var(--teal); padding-top: 22px; }
+.step .k { font-family: var(--mono); font-size: 22px; font-weight: 600; letter-spacing: 0.14em; color: var(--teal-ink); }
+.step .t {
+  margin-top: 12px; font-family: "Poppins", sans-serif; font-weight: 600; font-size: 56px;
+  line-height: 1.05; color: var(--ink);
+}
+/* photo scenes: imagen a sangre, columna de texto sobre un velo desde la izquierda */
+.photo { position: absolute; inset: 0; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: saturate(0.6) brightness(0.7) contrast(1.06); }
+.photo-scrim {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 1380px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(11,13,16,0.96) 0%, rgba(11,13,16,0.88) 48%, rgba(11,13,16,0) 100%);
+}
+.with-photo .col { width: 900px; }
+.with-photo .note { max-width: 860px; }
+.with-photo .rule { width: 900px; }
+.with-gfx .col { width: 760px; }
+.with-gfx .note { max-width: 740px; }
+.with-gfx .rule { width: 760px; }
+.with-gfx .item .text { font-size: 54px; }
+/* marco de teléfono (a la derecha) con el clip original dentro */
+.device {
+  position: absolute; border-radius: 48px; padding: 12px;
+  background: linear-gradient(160deg, #2A2F37, #0E1116 60%);
+  box-shadow: 0 40px 90px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(86,211,100,0.14);
+}
+.device-screen {
+  position: absolute; inset: 12px; border-radius: 38px; overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 30%, #14171C, #0B0D10 70%);
+}
+.device-screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.device-notch {
+  position: absolute; left: 50%; top: 22px; width: 30%; height: 22px; transform: translateX(-50%);
+  border-radius: 999px; background: #0B0D10;
+}
+.with-device .col { width: 1040px; }
+.with-device .note { max-width: 1000px; }
+.with-device .rule { width: 1040px; }
+#cover { position: absolute; inset: 0; background: var(--paper); opacity: 0; z-index: 900; }

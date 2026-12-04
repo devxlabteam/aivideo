@@ -1,0 +1,177 @@
+      /* Estilo VINO, horizontal 1920x1080. Rectangular y angular: marcos rectos,
+         tarjetas de borde fino, chips con corte diagonal, cero circulos (los puntos
+         y botones de ventana son cuadrados). Paleta vino/burdeos. Inter cuerpo,
+         Outfit titulos, JetBrains Mono para kickers y rotulos (vibra "engineering").
+         Deriva de mariana-deck.css; NO modifica ningun estilo existente. */
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+      :root {
+        --wine: #8C1D2F;            /* marca: rellenos, cifras, superficies oscuras */
+        --wine-strong: #6B1120;     /* texto pequeno / acento: AA sobre claro */
+        --wine-tint: #BE5C68;       /* medio */
+        --wine-pale: #EBD4D8;       /* pálido */
+        --line: #E6D5D9;            /* borde de tarjeta */
+        --panel: #F8EEF0;           /* panel / callout bg */
+        --ink: #241419;
+        --slate: #6F565C;
+        --paper: #FCF8F9;           /* fondo off-white vinoso */
+        --surface: #FFFFFF;         /* tarjetas */
+        --amber: #A8760F;
+        /* alias de los tokens que los builders legacy referencian por nombre */
+        --teal: #8C1D2F;
+        --teal-mid: #BE5C68;
+        --teal-pale: #EBD4D8;
+        --frame: #E6D5D9;
+        --land: #EFE1E4;
+        --ink-soft: #6F565C;
+        --teal-ink: #6B1120;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: var(--paper); color: var(--ink); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--paper);
+              font-family: "Inter", sans-serif; }
+
+      .scene { position: absolute; inset: 0; overflow: hidden; background: var(--paper); }
+      .overlay { position: absolute; inset: 0; background: transparent; }
+      .abs { position: absolute; }
+
+      .eyebrow { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 22px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--wine-strong); }
+      .h1 { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 120px; line-height: 1.06; letter-spacing: -0.02em; color: var(--ink); }
+      .h2 { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 68px; line-height: 1.1; letter-spacing: -0.01em; color: var(--ink); }
+      .teal { color: var(--wine-strong); }               /* nombre heredado = acento */
+      .lead { font-weight: 400; font-size: 30px; line-height: 1.45; color: var(--slate); }
+      .lead .teal, .lead b { color: var(--ink); font-weight: 600; }
+      .note { font-weight: 400; line-height: 1.45; color: var(--slate); margin-bottom: 20px; }
+      .note .teal { color: var(--wine-strong); font-weight: 600; }
+      .box { background: var(--panel); border-left: 5px solid var(--wine); padding: 24px 30px; font-weight: 500;
+             line-height: 1.4; color: var(--ink); margin-top: 12px; border-radius: 0; }
+      .box .teal { color: var(--wine-strong); font-weight: 700; }
+
+      /* metraje: a sangre, marco recto. SIN box-shadow: el contenedor .footage vive
+         siempre en el DOM (sin clip temporal), y una sombra dejaria una franja fija. */
+      .footage { position: absolute; overflow: hidden; border-radius: 0; }
+      .footage .drift { position: absolute; inset: 0; }
+      .footage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+                       filter: saturate(0.94) contrast(1.04); }
+      .footage.round { border-radius: 0; }               /* recto aunque el builder pida "round" */
+
+      /* chips / tags: rectos, con un acento diagonal (skew, no clip-path) a la izquierda */
+      .chip { position: relative; display: inline-block; font-family: "JetBrains Mono", monospace; font-weight: 600; font-size: 23px; padding: 9px 24px 9px 30px;
+              border-radius: 0; background: var(--surface); border: 1.5px solid var(--line); color: var(--slate); margin: 0 12px 12px 0; }
+      .chip::before { content: ""; position: absolute; left: 10px; top: 12px; width: 10px; height: 20px; background: var(--wine); transform: skewX(-16deg); }
+      .chip.pale { background: var(--panel); color: var(--ink); border-color: transparent; }
+
+      /* kicker de seccion + regla, con remate diagonal */
+      .deck-kicker { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 44px; color: var(--wine); letter-spacing: 0.01em; }
+      .deck-rule { position: relative; height: 3px; background: var(--wine); transform-origin: 0 50%; }
+      .deck-rule::after { content: ""; position: absolute; right: -2px; top: -9px; width: 26px; height: 21px; background: var(--wine); transform: skewX(-24deg); }
+
+      /* flujo de chips con flechas */
+      .flow-chip { display: flex; align-items: center; justify-content: center; text-align: center; height: 96px; padding: 0 28px;
+                   background: var(--surface); border: 2px solid var(--line); border-radius: 0;
+                   font-weight: 600; font-size: 32px; color: var(--ink); box-shadow: 0 12px 30px rgba(36,20,25,0.06); }
+      .flow-chip.hl { border-color: var(--wine); color: var(--wine-strong); }
+      .flow-chip .teal { color: var(--wine-strong); }
+      .flow-arrow { display: flex; align-items: center; justify-content: center; height: 60px; font-size: 46px; color: var(--wine); font-weight: 400; }
+
+      /* tarjeta de modulo: borde fino, header mono con acento diagonal */
+      .deck-card { position: absolute; background: var(--surface); border: 1.5px solid var(--line); border-radius: 0; padding: 26px 30px; overflow: hidden;
+                   box-shadow: 0 14px 34px rgba(36,20,25,0.06); }
+      .deck-card.dark { background: var(--wine); border-color: var(--wine); }
+      .deck-card-h { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 21px; letter-spacing: 0.10em; text-transform: uppercase;
+                     color: var(--wine); margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+      .deck-card-h::before { content: ""; width: 18px; height: 18px; background: var(--wine); display: inline-block; transform: skewX(-16deg); }
+      .deck-card.dark .deck-card-h { color: #F3C9CF; }
+      .deck-card.dark .deck-card-h::before { background: #F3C9CF; }
+      .deck-card-b { font-weight: 400; font-size: 27px; line-height: 1.4; color: var(--slate); }
+      .deck-card-b .teal { color: var(--wine-strong); font-weight: 600; }
+      .deck-card.dark .deck-card-b { color: #F6E6E9; }
+      .deck-card.dark .deck-card-b .teal { color: #FFFFFF; font-weight: 700; }
+
+      /* pantalla completa: chip de seccion arriba (diagonal) + caption inferior recto */
+      .deck-chip { position: relative; display: inline-flex; align-items: center; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 22px;
+                   letter-spacing: 0.08em; text-transform: uppercase; color: var(--surface); background: var(--wine);
+                   padding: 12px 26px 12px 34px; border-radius: 0; box-shadow: 0 12px 30px rgba(140,29,47,0.34); }
+      .deck-chip::before { content: ""; position: absolute; left: 12px; top: 13px; width: 11px; height: 22px; background: var(--surface); transform: skewX(-18deg); }
+      .deck-caption { background: var(--surface); border-left: 5px solid var(--wine); border-radius: 0; padding: 22px 28px;
+                      font-weight: 600; font-size: 34px; line-height: 1.3; color: var(--ink); box-shadow: 0 24px 60px rgba(36,20,25,0.18); }
+      .deck-caption .teal { color: var(--wine-strong); }
+
+      /* cuadricula simple */
+      .cell { position: absolute; background: var(--surface); border: 1.5px solid var(--line); border-radius: 0; display: flex;
+              align-items: center; padding: 0 28px; font-weight: 600; font-size: 30px; line-height: 1.2; color: var(--ink);
+              box-shadow: 0 10px 28px rgba(36,20,25,0.05); }
+      .cell.dark { background: var(--wine); color: var(--surface); border-color: var(--wine); }
+      .cell.dark .teal { color: #FFFFFF; text-decoration: underline; text-underline-offset: 6px; }
+      .cell .cross { position: absolute; left: 20px; right: 20px; top: 50%; height: 6px; background: var(--wine); transform: scaleX(0); transform-origin: 0 50%; }
+
+      /* cifra grande (count) — cuadrada, con un bloque de acento */
+      .bignum { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 260px; line-height: 1.05; letter-spacing: -0.03em; color: var(--wine); }
+      .dot { position: absolute; border-radius: 0; background: var(--wine); }   /* cuadrado */
+      .dots { position: absolute; }
+      .legend { font-size: 28px; color: var(--ink); display: flex; align-items: center; gap: 16px; }
+      .legend i { display: inline-block; width: 22px; height: 22px; border-radius: 0; }
+
+      /* regla / eje (ruler) — recto */
+      .rail { position: absolute; left: 200px; top: 594px; width: 1520px; height: 4px; background: var(--frame); transform-origin: 0 50%; }
+      .axis { position: absolute; top: 640px; width: 780px; height: 4px; background: var(--frame); transform-origin: 0 50%; }
+      .span { position: absolute; top: 632px; width: 780px; height: 18px; background: var(--wine); transform-origin: 0 50%; }
+      .tick { position: absolute; top: 602px; width: 5px; height: 80px; background: var(--ink); }
+      .tick-cap { top: 704px; width: 340px; font-size: 26px; line-height: 1.35; color: var(--slate); }
+      .tick-cap b { display: block; font-size: 44px; color: var(--ink); font-weight: 800; font-family: "Outfit", sans-serif; }
+      .gap { top: 556px; width: 300px; text-align: center; font-weight: 700; font-size: 32px; color: var(--wine-strong); font-family: "Outfit", sans-serif; }
+      .strike { position: absolute; left: -10px; right: -10px; top: 50%; height: 14px; background: var(--wine); transform-origin: 0 50%; }
+
+      /* nodos de linea de tiempo — cuadrados */
+      .node { position: absolute; top: 536px; width: 120px; height: 120px; border-radius: 0; display: flex;
+              align-items: center; justify-content: center; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 48px; }
+      .node.on { background: var(--wine); color: var(--surface); box-shadow: 0 0 0 12px rgba(140,29,47,0.15); }
+      .node.off { background: var(--surface); border: 4px dashed var(--frame); color: #B79AA0; }
+      .node-cap { top: 690px; width: 300px; text-align: center; font-weight: 600; font-size: 32px; line-height: 1.25; color: var(--ink); }
+
+      /* cita (verse sin foto) */
+      .quote-mark { position: absolute; left: 170px; top: 90px; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 300px; line-height: 1; color: var(--wine-tint); }
+      .verse { font-family: "Outfit", sans-serif; font-weight: 700; color: var(--ink); line-height: 1.14; margin-bottom: 14px; }
+      .verse .teal { color: var(--wine-strong); }
+      .hl { font-family: "Outfit", sans-serif; font-weight: 800; color: var(--wine); line-height: 1.14; margin-bottom: 14px; }
+
+      /* ventana del navegador — recta, botones cuadrados */
+      .window { position: absolute; background: var(--surface); border-radius: 0; overflow: hidden; box-shadow: 0 30px 80px rgba(36,20,25,0.22); }
+      .winbar { height: 44px; background: var(--panel); display: flex; align-items: center; gap: 10px; padding-left: 20px; }
+      .winbar i { width: 13px; height: 13px; border-radius: 0; background: var(--line); }
+
+      /* pasos numerados (howto) — cuadrados */
+      .step { position: absolute; display: flex; align-items: flex-start; gap: 22px; }
+      .step .k { flex: none; width: 60px; height: 60px; border-radius: 0; background: var(--wine); color: var(--surface);
+                 font-family: "Outfit", sans-serif; font-weight: 800; font-size: 26px; display: flex; align-items: center; justify-content: center; }
+      .step .t { font-weight: 600; font-size: 33px; line-height: 1.25; color: var(--ink); padding-top: 8px; }
+      .step .t .teal { color: var(--wine-strong); }
+
+      /* estatement sin foto: panel + disco -> aqui cuadrado con la cifra */
+      .ring { position: absolute; border-radius: 0; background: var(--surface); box-shadow: 0 24px 60px rgba(36,20,25,0.18); }
+      .disc { border-radius: 0; border: 12px solid var(--wine-pale); background: var(--surface); }
+      .mark { display: flex; align-items: center; justify-content: center; text-align: center; font-family: "Outfit", sans-serif; font-weight: 800;
+              color: var(--wine); position: absolute; }
+
+      /* transicion: barrido plano de un solo tono vino (limpio, sin franja) */
+      #wipe { position: absolute; inset: 0; z-index: 700; pointer-events: none; overflow: hidden; }
+      #wipe .bar-w { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; }
+      #wipe-b { background: var(--wine); }
+      #wipe-a { background: var(--wine); }
+      #fadeout { position: absolute; inset: 0; z-index: 800; background: var(--paper); opacity: 0; pointer-events: none; }
+
+      /* nombres en tarjetas cuadradas (diagrama de personas) — estilo vino angular */
+      .name { position: absolute; background: var(--surface); border: 3px solid var(--wine-tint);
+              display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.12;
+              font-family: "Outfit", sans-serif; font-weight: 800; color: var(--ink); }
+      .name.dark { background: var(--wine); border-color: var(--wine); color: var(--paper); }
+      .name.dark .teal { color: var(--paper); }
+      .name-cap { text-align: center; font-size: 26px; line-height: 1.35; color: var(--ink-soft); font-family: "Inter", sans-serif; }
+      .name-cap .teal { color: var(--wine-strong); font-weight: 600; }
+      .eq { font-weight: 300; font-size: 90px; line-height: 1.2; color: var(--wine); font-family: "Outfit", sans-serif; }
+
+      /* tarjeta sobre metraje */
+      .card { position: absolute; left: 120px; bottom: 110px; width: 1000px; height: 260px; background: var(--surface);
+              padding: 44px 52px; box-shadow: 0 30px 80px rgba(36,20,25,0.28); overflow: hidden; border-left: 5px solid var(--wine); }
+      .card .line { position: absolute; left: 52px; top: 100px; width: 900px; font-weight: 600; font-size: 44px; line-height: 1.2; color: var(--ink); font-family: "Inter", sans-serif; }
+      .card .line .teal { color: var(--wine-strong); }

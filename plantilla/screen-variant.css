@@ -1,0 +1,53 @@
+/* Shared styles for "with-screen" variants of the tech series: cobalt ink on
+   paper, Oswald display, Space Mono labels. Screen scenes show a vertical crop
+   of a 3456x2160 screen recording: a 996x1770 window scaled by 1080/996. */
+:root {
+  --paper: #f0ebde; --paper-2: #e6e0ce; --cobalt: #1f2be0; --cobalt-soft: #5560e5;
+  --graphite: #2a2a30; --grid: rgba(31, 43, 224, 0.10); --line: rgba(31, 43, 224, 0.22);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); color: var(--graphite); }
+.scene { position: absolute; top: 0; left: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--paper); }
+.grid { position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 90px 90px; }
+.label { position: absolute; left: 84px; font-family: "Space Mono", monospace; font-size: 27px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--cobalt); }
+.rule { position: absolute; left: 84px; height: 3px; background: var(--cobalt); transform-origin: left center; }
+.h1 { position: absolute; left: 84px; width: 912px; font-family: "Oswald", sans-serif; font-weight: 600;
+  font-size: 128px; line-height: 0.98; letter-spacing: -0.015em; color: var(--graphite); }
+.giant { position: absolute; left: 84px; width: 912px; font-family: "Oswald", sans-serif; font-weight: 700;
+  font-size: 176px; line-height: 0.94; letter-spacing: -0.02em; color: var(--cobalt); }
+.body { position: absolute; left: 84px; width: 912px; font-family: "Space Mono", monospace; font-size: 40px;
+  line-height: 1.45; color: var(--graphite); }
+.accent { color: var(--cobalt); }
+.ghost { position: absolute; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 400px;
+  color: var(--cobalt); opacity: 0.07; white-space: nowrap; pointer-events: none; }
+.row { position: absolute; left: 84px; width: 912px; display: flex; align-items: baseline; gap: 32px; }
+.row .num { font-family: "Space Mono", monospace; font-size: 34px; font-weight: 700; color: var(--cobalt-soft);
+  width: 62px; letter-spacing: 0.08em; }
+.row .txt { font-family: "Oswald", sans-serif; font-weight: 500; font-size: 62px; line-height: 1.12; color: var(--graphite); }
+.plate { position: absolute; left: 84px; width: 912px; overflow: hidden; border: 3px solid var(--line); background: var(--paper-2); }
+.plate .inner, .plate svg { width: 100%; height: 100%; display: block; }
+.plate .caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 26px;
+  font-family: "Space Mono", monospace; font-size: 24px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--paper); background: rgba(31, 43, 224, 0.9); }
+
+/* screen scenes */
+.screen { position: absolute; inset: 0; overflow: hidden; background: #ffffff; }
+.screen .pan { position: absolute; inset: 0; }
+.screen video { position: absolute; width: 3748px; height: 2342px; top: -222px; }
+.crop-landing video { left: -1334px; }
+.crop-chat video { left: -1442px; }
+.crop-form video { left: -748px; }
+.chip { position: absolute; left: 84px; top: 130px; padding: 14px 22px; background: var(--cobalt); color: var(--paper);
+  font-family: "Space Mono", monospace; font-size: 26px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; }
+.band { position: absolute; left: 0; right: 0; top: 1170px; padding: 36px 84px 44px; background: var(--cobalt); }
+.band .big { font-family: "Oswald", sans-serif; font-weight: 600; font-size: 118px; line-height: 0.98; color: var(--paper); }
+.band .small { margin-top: 18px; font-family: "Space Mono", monospace; font-size: 30px; line-height: 1.4; color: #dfe2ff; }
+#fade { position: absolute; inset: 0; background: var(--paper); opacity: 0; z-index: 90; }
+
+/* wide crop for pages with wide centered headings: a 1600x1733 window scaled by
+   1080/1600 fills the top 1170px, the band sits right below it. */
+.screen-wide { bottom: auto; height: 1170px; }
+.screen-wide video { width: 2333px; height: 1458px; left: -626px; top: -138px; }

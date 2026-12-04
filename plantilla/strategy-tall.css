@@ -1,0 +1,90 @@
+/* Ink, bone and brass for vertical shorts. Graphics scenes use the notebook
+   lines; face scenes put the lower third on a dark scrim that fades upward. */
+:root {
+  --ink: #14161a;
+  --ink-2: #1c1f25;
+  --brass: #c9a227;
+  --brass-soft: #a88a2a;
+  --bone: #e8e4dc;
+  --muted: #b3aea4;
+  --lines: rgba(232, 228, 220, 0.05);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1080px; height: 1920px; overflow: hidden;
+  background: var(--ink); color: var(--bone);
+  font-family: "Source Code Pro", monospace;
+}
+.scene {
+  position: absolute; top: 0; left: 0;
+  width: 1080px; height: 1920px; overflow: hidden;
+  background: var(--ink);
+}
+.lines {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(var(--lines) 1px, transparent 1px);
+  background-size: 100% 72px;
+}
+.eyebrow {
+  position: absolute; left: 84px; top: 200px; width: 912px;
+  font-size: 26px; font-weight: 600; letter-spacing: 0.22em; line-height: 1.4;
+  text-transform: uppercase; color: var(--brass);
+}
+.rule {
+  position: absolute; left: 84px; top: 262px; width: 912px; height: 2px;
+  background: var(--brass); transform-origin: left center;
+}
+.accent { color: var(--brass); }
+.ghost {
+  position: absolute; font-family: "League Gothic", sans-serif;
+  font-size: 520px; line-height: 1; color: var(--brass); opacity: 0.08;
+  white-space: nowrap; pointer-events: none;
+}
+.col {
+  position: absolute; left: 84px; width: 912px;
+  display: flex; flex-direction: column; gap: 44px;
+}
+.h1 {
+  font-family: "League Gothic", sans-serif; font-weight: 400;
+  font-size: 150px; line-height: 0.94; color: var(--bone);
+}
+.h1.giant { font-size: 196px; line-height: 0.9; }
+.note {
+  font-size: 38px; line-height: 1.5; color: var(--muted);
+  border-left: 4px solid var(--brass); padding-left: 28px;
+}
+.item { display: flex; gap: 30px; align-items: flex-start; }
+.item .mark { flex: none; width: 40px; height: 6px; margin-top: 42px; background: var(--brass); }
+.item .text {
+  font-family: "League Gothic", sans-serif; font-size: 90px; line-height: 1.0;
+  color: var(--bone);
+}
+/* face scenes */
+.cam { position: absolute; inset: 0; }
+.cam video {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: saturate(0.82) contrast(1.06) brightness(0.95);
+}
+.vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 40%, rgba(20,22,26,0) 55%, rgba(20,22,26,0.55) 100%);
+}
+.scrim-top {
+  position: absolute; left: 0; right: 0; top: 0; height: 420px; pointer-events: none;
+  background: linear-gradient(rgba(20,22,26,0.85), rgba(20,22,26,0));
+}
+.scrim-bottom {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 1120px; pointer-events: none;
+  background: linear-gradient(rgba(20,22,26,0), rgba(20,22,26,0.88) 32%, rgba(20,22,26,0.97) 60%);
+}
+.face-eyebrow { top: 130px; }
+.lower {
+  position: absolute; left: 84px; width: 912px; top: 1130px;
+  display: flex; flex-direction: column; gap: 26px;
+}
+.lower .big {
+  font-family: "League Gothic", sans-serif; font-size: 150px; line-height: 0.9;
+  color: var(--bone); text-shadow: 0 6px 36px rgba(0,0,0,0.6);
+}
+.lower .small { font-size: 32px; line-height: 1.45; color: #cfcac0; }
+#fade { position: absolute; inset: 0; background: var(--ink); opacity: 0; z-index: 900; }

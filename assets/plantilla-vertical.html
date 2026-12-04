@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      /* Paleta: un solo acento, mismo fondo en todas las escenas. */
+      :root {
+        --bg: #243a21;
+        --fg: #efe7d4;
+        --muted: #b6c2b0;
+        --accent: #e89cb1;
+        --line: #476a42;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: var(--bg); color: var(--fg);
+        /* Solo fuentes de la lista incrustada. Ver references/tipografia.md */
+        font-family: "EB Garamond", serif;
+      }
+      .scene {
+        position: absolute; top: 0; left: 0;
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: var(--bg); /* el fondo va en la escena, nunca en #root */
+      }
+      #sc1 { z-index: 1; }
+      #sc2 { z-index: 2; opacity: 0; } /* las escenas 2+ arrancan ocultas */
+
+      .eyebrow {
+        position: absolute; left: 84px; font-family: "IBM Plex Mono", monospace; font-size: 28px; font-weight: 500;
+        letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
+      }
+      h1 {
+        position: absolute; left: 84px; max-width: 912px;
+        font-size: 116px; font-weight: 600; line-height: 1.06; letter-spacing: -0.01em;
+      }
+      .sub {
+        position: absolute; left: 84px; max-width: 912px;
+        font-size: 34px; line-height: 1.35; color: var(--muted);
+      }
+      .rule { position: absolute; left: 84px; height: 2px; background: var(--line); transform-origin: left center; }
+      .glow {
+        position: absolute; border-radius: 50%; pointer-events: none;
+        background: radial-gradient(circle, rgba(232,156,177,0.16) 0%, rgba(232,156,177,0) 68%);
+      }
+      .ghost {
+        position: absolute; font-size: 430px; font-weight: 600; color: var(--fg); opacity: 0.045; white-space: nowrap; pointer-events: none;
+      }
+      #tapa { position: absolute; inset: 0; background: var(--bg); opacity: 0; z-index: 90; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="12"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- ESCENA 1 · 0.00 -> 6.00 -->
+      <div id="sc1" class="scene">
+        <div id="s1-ghost" class="ghost" data-layout-allow-overflow style="left: 520px; top: 1180px">TEMA</div>
+        <div id="s1-glow" class="glow" data-layout-allow-overflow style="left: -220px; top: 1240px; width: 900px; height: 900px"></div>
+        <div id="s1-eyebrow" class="eyebrow" style="top: 200px">Rótulo superior</div>
+        <div id="s1-rule" class="rule" style="top: 268px; width: 912px"></div>
+        <h1 id="s1-title" style="top: 420px">Titular de la primera escena</h1>
+        <div id="s1-sub" class="sub" style="top: 880px">Línea de apoyo que entra más tarde.</div>
+      </div>
+
+      <!-- ESCENA 2 · 6.00 -> 12.00 -->
+      <div id="sc2" class="scene">
+        <div id="s2-glow" class="glow" data-layout-allow-overflow style="left: 340px; top: 200px; width: 900px; height: 900px"></div>
+        <div id="s2-eyebrow" class="eyebrow" style="top: 200px">Segundo rótulo</div>
+        <h1 id="s2-title" style="top: 420px">Titular de la segunda escena</h1>
+      </div>
+
+      <div id="tapa"></div>
+
+      <!-- El audio SIEMPRE en su propio elemento, dentro del div raíz. -->
+      <audio
+        id="voz"
+        src="assets/audio/clip.wav"
+        data-start="0"
+        data-duration="12"
+        data-track-index="9"
+        data-volume="1"
+      ></audio>
+    </div>
+
+    <script>
+      /* Línea de tiempo en pausa, construida de forma síncrona. */
+      window.__timelines = window.__timelines || {};
+      var tl = gsap.timeline({ paused: true });
+
+      /* ESCENA 1 · cada elemento entra, ninguno sale */
+      tl.from("#s1-ghost", { opacity: 0, scale: 1.08, duration: 1.2, ease: "power1.out" }, 0.1);
+      tl.from("#s1-glow", { opacity: 0, scale: 0.75, duration: 1.4, ease: "sine.out" }, 0.1);
+      tl.from("#s1-eyebrow", { y: 22, opacity: 0, duration: 0.5, ease: "power2.out" }, 0.2);
+      tl.from("#s1-rule", { scaleX: 0, duration: 0.7, ease: "power3.out" }, 0.3);
+      tl.from("#s1-title", { y: 64, opacity: 0, duration: 0.85, ease: "power3.out" }, 0.4);
+      tl.from("#s1-sub", { y: 26, opacity: 0, duration: 0.6, ease: "expo.out" }, 2.2);
+
+      /* TRANSICIÓN · empuje vertical · termina cuando empieza la frase siguiente.
+         El destino lleva opacity: 1 o el render en frío deja la escena invisible. */
+      tl.to("#sc1", { y: -1920, duration: 0.4, ease: "power3.inOut" }, 5.6);
+      tl.fromTo("#sc2", { y: 1920, opacity: 1 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.inOut" }, 5.6);
+
+      /* ESCENA 2 */
+      tl.from("#s2-glow", { opacity: 0, scale: 0.8, duration: 1.2, ease: "sine.out" }, 6.1);
+      tl.from("#s2-eyebrow", { y: 20, opacity: 0, duration: 0.45, ease: "power2.out" }, 6.15);
+      tl.from("#s2-title", { y: 56, opacity: 0, duration: 0.8, ease: "expo.out" }, 6.3);
+
+      /* Única salida permitida: la de la última escena. */
+      tl.to("#tapa", { opacity: 1, duration: 0.6, ease: "power2.in" }, 11.4);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

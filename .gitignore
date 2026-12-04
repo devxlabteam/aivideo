@@ -1,0 +1,38 @@
+# Secretos / entorno
+.env
+.env.*
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Node
+node_modules/
+package-lock.json
+pnpm-lock.yaml
+
+# Salidas de render y medios pesados (no versionar)
+renders/
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.png
+*.jpg
+*.jpeg
+!assets/**/*.png
+!assets/**/*.jpg
+
+# HyperFrames / caches
+.hyperframes/
+.cache/
+
+# SO
+.DS_Store
+Thumbs.db

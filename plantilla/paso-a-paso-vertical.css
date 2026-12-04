@@ -1,0 +1,101 @@
+/* ───────────────────────────────────────────────────────────────────────────
+   Plantilla "paso a paso" VERTICAL — tutoriales de celular. 1080x1920.
+
+   Hermana de paso-a-paso-wide.css (misma gramática y los MISMOS tokens, para
+   re-skin idéntico), pero en retrato: el metraje de pantalla se graba en un
+   viewport de celular y ocupa casi todo el alto dentro de un marco de teléfono,
+   y el paso vigente se cuenta en una banda de texto abajo (lower-third) que
+   cambia con la narración. Mismas escenas: TÍTULO (caso de uso + pasos +
+   resultado) → PASOS → SLIDES DE ICONOS (correo, ATH Móvil, WhatsApp) → cierre.
+
+   Se usa escribiendo el index.html a mano (o copiando un ejemplo vertical). El
+   CSS va INLINE en el <style> del index.html. Re-skin: solo los tokens de :root.
+   ─────────────────────────────────────────────────────────────────────────── */
+:root {
+  --acento: #16397A;        /* marca: rellenos, cifras, fichas, botones del paso */
+  --acento-ink: #123066;    /* texto pequeño / acentos de texto (AA sobre claro) */
+  --acento-deep: #0C2150;   /* fondos de panel y cierre */
+  --acento-mid: #5E82C4;
+  --acento-pale: #B9CBEC;
+  --acento2: #3E8E12;       /* secundario legible sobre blanco (p. ej. enlaces/CTA) */
+  --acento2-bright: #7FC63B;/* verde de marca, solo rellenos grandes */
+  --panel: #EEF2F8;
+  --frame: #C9D3E4;
+  --ink: #1A2230;
+  --ink-soft: #55617A;
+  --paper: #FFFFFF;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--paper); color: var(--ink); }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--paper);
+        font-family: "Poppins", "Helvetica Neue", Arial, sans-serif; }
+
+.scene { position: absolute; inset: 0; overflow: hidden; background: var(--paper); }
+.overlay { position: absolute; inset: 0; background: transparent; }
+.abs { position: absolute; }
+
+/* tipografía (escalada a 1080 de ancho) */
+.eyebrow { font-weight: 600; font-size: 30px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--acento-ink); }
+.eyebrow .lime { color: var(--acento2); }
+.h1 { font-weight: 800; font-size: 92px; line-height: 1.06; letter-spacing: -0.02em; }
+.h2 { font-weight: 800; font-size: 58px; line-height: 1.08; letter-spacing: -0.01em; }
+.navy { color: var(--acento); }
+.lime { color: var(--acento2); }
+.lead { font-weight: 400; font-size: 36px; line-height: 1.4; color: var(--ink-soft); }
+.box { background: var(--panel); padding: 26px 32px; font-weight: 600; font-size: 36px; line-height: 1.3;
+       color: var(--ink); border-left: 7px solid var(--acento2); }
+.box .navy { color: var(--acento-ink); }
+
+/* fichas numeradas del título (los pasos del tutorial), apiladas */
+.chip { display: flex; align-items: center; gap: 18px; font-weight: 700; font-size: 38px;
+        padding: 20px 34px 20px 22px; border-radius: 999px; background: var(--panel); color: var(--ink); margin: 0 0 22px 0; }
+.chip b { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--acento); color: var(--paper);
+          display: flex; align-items: center; justify-content: center; font-size: 30px; }
+
+/* marco de teléfono + metraje de pantalla (viewport de celular) */
+.window { position: absolute; background: #0C1424; border-radius: 54px; overflow: hidden;
+          box-shadow: 0 40px 100px rgba(18,33,80,0.30); border: 1px solid var(--frame);
+          padding: 18px; }
+.window.flat { border-radius: 24px; padding: 0; background: var(--paper); }
+.notch { position: absolute; top: 28px; left: 50%; transform: translateX(-50%); width: 150px; height: 30px;
+         background: #0C1424; border-radius: 999px; z-index: 3; }
+.footage { position: absolute; inset: 18px; overflow: hidden; border-radius: 38px; background: var(--paper); }
+.window.flat .footage { inset: 0; border-radius: 24px; }
+.footage .drift { position: absolute; inset: 0; }
+.footage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* banda de paso abajo (lower-third): un paso a la vez */
+.stepband { position: absolute; left: 60px; right: 60px; bottom: 70px; display: flex; align-items: flex-start; gap: 26px;
+            background: var(--paper); border-radius: 28px; padding: 34px 40px;
+            box-shadow: 0 20px 60px rgba(18,33,80,0.22); border: 1px solid var(--frame); }
+.stepband .k { flex: none; width: 76px; height: 76px; border-radius: 50%; background: var(--acento); color: var(--paper);
+               font-weight: 700; font-size: 36px; display: flex; align-items: center; justify-content: center; }
+.stepband .t { font-weight: 600; font-size: 44px; line-height: 1.22; color: var(--ink); padding-top: 6px; }
+.stepband .t .navy { color: var(--acento-ink); } .stepband .t .lime { color: var(--acento2); }
+
+/* chip de paso arriba (número · total) */
+.topchip { position: absolute; top: 56px; left: 60px; display: inline-flex; align-items: center; gap: 14px;
+           font-weight: 700; font-size: 30px; padding: 14px 28px; border-radius: 999px; background: var(--acento); color: var(--paper); }
+.topchip .muted { opacity: 0.72; font-weight: 600; }
+
+/* panel decorativo e icono grande del título */
+.disc { border-radius: 50%; border: 16px solid var(--acento-pale); background: var(--paper); display: flex;
+        align-items: center; justify-content: center; text-align: center; }
+.disc .big { font-weight: 800; font-size: 150px; line-height: 0.9; color: var(--acento); }
+.disc .cap { font-weight: 700; font-size: 44px; color: var(--acento-ink); letter-spacing: 0.08em; }
+
+/* slide de iconos: lo que no se ve en pantalla (correo, ATH Móvil, WhatsApp) */
+.ico { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 34px; background: var(--panel); }
+.ico.navy-bg { background: var(--acento); }
+.confcard { position: absolute; background: var(--paper); border-radius: 22px; box-shadow: 0 28px 70px rgba(18,33,80,0.18);
+            border: 1px solid var(--frame); display: flex; flex-direction: column; justify-content: center; padding: 0 50px; }
+.confcard .kick { font-weight: 700; font-size: 28px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.confcard .code { font-weight: 800; font-size: 96px; letter-spacing: 0.06em; color: var(--acento); }
+.arrow { position: absolute; }
+
+/* transiciones y cierre */
+#wipe { position: absolute; inset: 0; z-index: 700; pointer-events: none; overflow: hidden; }
+#wipe .bar-w { position: absolute; left: 0; right: 0; top: 0; height: 100%; }
+#wipe-b { background: var(--acento-pale); }
+#wipe-a { background: var(--acento); }
+#fadeout { position: absolute; inset: 0; z-index: 800; background: var(--acento-deep); opacity: 0; pointer-events: none; }

@@ -1,0 +1,102 @@
+/* Cobalt sobre papel. Adaptado del preset cobalt-grid a las fuentes que el
+   compilador incrusta: Oswald condensada para titulares, Space Mono para
+   rotulos y codigo. Sans + mono, nunca dos palo seco. */
+:root {
+  --papel: #f0ebde;
+  --papel-2: #e6e0ce;
+  --tinta: #1f2be0;
+  --tinta-suave: #5560e5;
+  --grafito: #2a2a30;
+  --rejilla: rgba(31, 43, 224, 0.10);
+  --linea: rgba(31, 43, 224, 0.22);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: 1080px; height: 1920px; overflow: hidden;
+  background: var(--papel); color: var(--grafito);
+  font-family: "Space Mono", monospace;
+}
+.escena {
+  position: absolute; top: 0; left: 0;
+  width: 1080px; height: 1920px; overflow: hidden;
+  background: var(--papel);
+}
+/* rejilla de fondo: da profundidad sin competir con el texto */
+.rejilla {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--rejilla) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rejilla) 1px, transparent 1px);
+  background-size: 90px 90px;
+}
+.rotulo {
+  position: absolute; left: 84px;
+  font-size: 27px; font-weight: 700; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--tinta);
+}
+h1 {
+  position: absolute; left: 84px; width: 912px;
+  font-family: "Oswald", sans-serif; font-weight: 600;
+  font-size: 128px; line-height: 0.98; letter-spacing: -0.015em;
+  color: var(--grafito);
+}
+.gigante {
+  position: absolute; left: 84px; width: 912px;
+  font-family: "Oswald", sans-serif; font-weight: 700;
+  font-size: 176px; line-height: 0.94; letter-spacing: -0.02em;
+  color: var(--tinta);
+}
+.cuerpo {
+  position: absolute; left: 84px; width: 912px;
+  font-size: 40px; line-height: 1.45; color: var(--grafito);
+}
+.regla {
+  position: absolute; left: 84px; height: 3px;
+  background: var(--tinta); transform-origin: left center;
+}
+.azul { color: var(--tinta); }
+.fantasma {
+  position: absolute; font-family: "Oswald", sans-serif; font-weight: 700;
+  font-size: 400px; color: var(--tinta); opacity: 0.07;
+  white-space: nowrap; pointer-events: none;
+}
+/* listas numeradas */
+.fila {
+  position: absolute; left: 84px; width: 912px;
+  display: flex; align-items: baseline; gap: 32px;
+}
+.fila .num {
+  font-size: 34px; font-weight: 700; color: var(--tinta-suave);
+  width: 62px; letter-spacing: 0.08em;
+}
+.fila .txt {
+  font-family: "Oswald", sans-serif; font-weight: 500;
+  font-size: 68px; line-height: 1.1; color: var(--grafito);
+}
+/* bloque de codigo o de prompt */
+.bloque {
+  position: absolute; left: 84px; width: 912px;
+  background: var(--papel-2); border: 3px solid var(--linea);
+  padding: 46px 52px; font-size: 38px; line-height: 1.55;
+}
+.bloque .pide { color: var(--tinta); font-weight: 700; }
+#tapa { position: absolute; inset: 0; background: var(--papel); opacity: 0; z-index: 90; }
+
+/* Plato de imagen. Nunca se anima la etiqueta img: se anima el envoltorio, que
+   es lo que pide el contrato de HyperFrames. Y ninguna imagen se queda plana:
+   siempre lleva un acercamiento lento. */
+.plato {
+  position: absolute; left: 84px; width: 912px;
+  overflow: hidden; border: 3px solid var(--linea);
+  background: var(--papel-2);
+}
+.plato img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.plato .pie {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 18px 26px; font-size: 24px; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--papel);
+  background: rgba(31, 43, 224, 0.88);
+}
+.plato .lienzo, .plato .lienzo svg { width: 100%; height: 100%; display: block; }

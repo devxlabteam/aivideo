@@ -80,6 +80,37 @@
       .node.off { background: var(--paper); border: 4px dashed var(--frame); color: #6E757C; }
       .node-cap { top: 690px; width: 300px; text-align: center; font-weight: 600; font-size: 32px; line-height: 1.25; color: var(--ink); }
 
+      /* lista con checkbox a la izquierda del texto */
+      .check { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 20px;
+               font-weight: 400; line-height: 1.35; color: var(--ink-soft); }
+      .check .bx { flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--teal);
+                   color: var(--paper); display: flex; align-items: center; justify-content: center;
+                   font-size: 26px; font-weight: 700; margin-top: 2px; }
+      .check .tx { padding-top: 3px; }
+      .check .tx .teal { color: var(--teal-ink); font-weight: 600; }
+      .check.row-box { background: var(--panel); padding: 18px 24px; border-radius: 10px; color: var(--ink); font-weight: 600; }
+      .check.row-box .tx { padding-top: 1px; }
+
+      /* mini flujo de pasos (nodos pequenos) */
+      .flow-chip { display: flex; align-items: center; justify-content: center; text-align: center; height: 96px;
+                   padding: 0 28px; background: var(--paper); border: 3px solid var(--teal-pale); border-radius: 14px;
+                   font-weight: 600; font-size: 34px; line-height: 1.1; color: var(--ink); }
+      .flow-chip.hl { border-color: var(--teal); color: var(--teal-ink); }
+      .flow-chip .teal { color: var(--teal-ink); }
+      .flow-arrow { display: flex; align-items: center; justify-content: center; height: 60px; font-size: 46px;
+                    color: var(--teal); font-weight: 400; }
+      .pnode { position: absolute; width: 58px; height: 58px; border-radius: 50%; background: var(--teal); color: var(--paper);
+               display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 26px;
+               box-shadow: 0 0 0 10px rgba(54,132,156,0.14); }
+      .pnode.goal { background: var(--teal-ink); box-shadow: 0 0 0 10px rgba(42,109,130,0.18); }
+      .parrow { position: absolute; display: flex; align-items: center; justify-content: center; font-size: 42px;
+                color: var(--teal); font-weight: 400; }
+      .pstar { position: absolute; display: flex; align-items: center; justify-content: center;
+               color: var(--teal-ink); }
+      .pstar svg { width: 100%; height: 100%; display: block; }
+      .pcap { position: absolute; text-align: center; font-weight: 600; font-size: 24px; color: var(--ink-soft); line-height: 1.2; }
+      .pcap b { color: var(--ink); }
+
       /* cifra y puntos */
       .bignum { font-weight: 700; font-size: 280px; line-height: 1.14; letter-spacing: -0.03em; color: var(--teal); }
       .dot { position: absolute; border-radius: 50%; background: var(--teal); }

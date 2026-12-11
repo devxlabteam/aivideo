@@ -260,6 +260,58 @@ def notes(sc, items, x, y, w, tr, off, size=30, first=1.2, gap=None):
     sc.over += html
 
 
+def checklist(sc, items, x, y, w, tr, off, size=32):
+    """Lista con casilla marcada a la izquierda de cada linea; cada fila entra en su frase."""
+    html = [f'        <div class="abs" style="left: {x}px; top: {y}px; width: {w}px">']
+    sc.seq()
+    for n, it in enumerate(items):
+        t = sc.when(it, f"chk{n}", tr, off, 1.0 + n * 1.1, seq=True)
+        rowcls = "check row-box" if it.get("box") else "check"
+        html.append(
+            f'          <div id="{sc.id}-chk{n}" class="{rowcls}" style="font-size: {size}px">'
+            f'<span class="bx">&#10003;</span><span class="tx">{markup(it["text"])}</span></div>')
+        sc.a("rise", f"#{sc.id}-chk{n}", t)
+    html.append('        </div>')
+    sc.over += html
+
+
+def miniflow(sc, spec, x, y, tr, off):
+    """Pasos como nodos pequenos unidos por flechas, bajo el texto. nodes=N;
+    end=\"star\" cierra con una estrella (la meta); loop=true: dos nodos con ida y vuelta."""
+    n = spec["nodes"]
+    D, G = 58, 78
+    loop = spec.get("loop") and n == 2
+    xs = [x, x + 300] if loop else [x + k * (D + G) for k in range(n)]
+    sc.seq()
+    for k in range(n):
+        t = sc.when({}, f"pn{k}", tr, off, 1.4 + k * 0.5, seq=True)
+        goal = spec.get("goal") and k == n - 1 and not spec.get("end")
+        cls = "pnode goal" if goal else "pnode"
+        sc.over.append(f'        <div id="{sc.id}-pn{k}" class="abs {cls}" style="left: {xs[k]}px; top: {y}px">{k + 1}</div>')
+        sc.a("pop", f"#{sc.id}-pn{k}", t)
+        if k and not loop:
+            ax = xs[k - 1] + D
+            sc.over.append(f'        <div id="{sc.id}-pa{k}" class="abs parrow" style="left: {ax}px; top: {y}px; width: {G}px; height: {D}px">&#8594;</div>')
+            sc.a("fade", f"#{sc.id}-pa{k}", t - 0.1)
+    if loop:
+        gx, gw = x + D, 300 - D
+        t = sc.when({}, "plp", tr, off, 2.0, seq=True)
+        sc.over.append(f'        <div id="{sc.id}-plr" class="abs parrow" style="left: {gx}px; top: {y - 4}px; width: {gw}px; height: 34px">&#8594;</div>')
+        sc.over.append(f'        <div id="{sc.id}-pll" class="abs parrow" style="left: {gx}px; top: {y + 30}px; width: {gw}px; height: 34px">&#8592;</div>')
+        sc.a("fade", f"#{sc.id}-plr", t)
+        sc.a("fade", f"#{sc.id}-pll", t + 0.2)
+    if spec.get("end") == "star":
+        ax = xs[-1] + D
+        sc.over.append(f'        <div id="{sc.id}-pae" class="abs parrow" style="left: {ax}px; top: {y}px; width: {G}px; height: {D}px">&#8594;</div>')
+        sx = ax + G
+        star = ('<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87'
+                'L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01z"/></svg>')
+        sc.over.append(f'        <div id="{sc.id}-pstar" class="abs pstar" style="left: {sx}px; top: {y - 8}px; width: 74px; height: 74px">{star}</div>')
+        t2 = sc.when({}, "pstar", tr, off, 1.4 + n * 0.5 + 0.3, seq=True)
+        sc.a("fade", f"#{sc.id}-pae", t2 - 0.15)
+        sc.a("grow", f"#{sc.id}-pstar", t2)
+
+
 def fit(text, width, factor, top):
     """Font size at which the longest line of `text` fits `width`."""
     lines = re.sub(r"[*]", "", text).split("|")
@@ -562,7 +614,12 @@ def build_statement(sc, tr, off):
     sc.a("rise", f"#{sc.id}-h", sc.when({"at": d["h_at"]} if d.get("h_at") else None, "h", tr, off, 0.35))
     rows = -(-len(d["h"].replace("|", "")) // max(int(width / (size * 0.55)), 1)) + d["h"].count("|")
     y = 200 + rows * size * 1.1 + 60
-    notes(sc, d.get("notes", []), 150, int(y), width, tr, off, size=34)
+    if d.get("checks"):
+        checklist(sc, d["checks"], 150, int(y), min(width, 760), tr, off, size=d.get("checks_size", 32))
+    else:
+        notes(sc, d.get("notes", []), 150, int(y), width, tr, off, size=34)
+    if d.get("flow"):
+        miniflow(sc, d["flow"], 150, d["flow"].get("y", 890), tr, off)
 
 
 def window(sc, x, y, w, chrome=True):

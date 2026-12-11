@@ -72,6 +72,7 @@ pequeño de punta a punta, que **renderiza sin claves ni servicios de pago**.
 | **Whisper** | Transcribe la voz palabra por palabra con marcas de tiempo (de ahí sale el montaje). Modelo local, se baja solo la primera vez. | **Gratis** (local) |
 | **Pexels** | Banco de video/foto para b-roll de archivo. Token gratuito (`PEXELS_API_TOKEN`). | **Gratis** |
 | **ComfyUI** | Generador de imágenes **local** (fondos, portadas) que corre en tu máquina. | **Gratis** (local) |
+| **HeyGen** | Avatar que presenta con lip-sync a la narración. La usa `make_avatar.py` con sesión OAuth. | **Gratis** (cuota del plan free; puede dejar marca de agua) |
 | **ffmpeg / ffprobe** | Cortar, medir, re-mezclar audio y video. Base de casi todo. | **Gratis** (local) |
 | **Playwright (Chrome)** | Graba la pantalla de una app (screencast) de forma automática para los tutoriales. | **Gratis** (local) |
 
@@ -112,6 +113,7 @@ pequeño de punta a punta, que **renderiza sin claves ni servicios de pago**.
 | `cover.py` / `cover_image.py` | Generan la **portada** del video (spec + fondo por ComfyUI, ajustado a 1080×1920). |
 | `scene_images.sh` | Genera todas las imágenes de escena de un spec vía ComfyUI local. |
 | `cutout.py` | Recorta un sujeto de su fondo blanco → PNG con transparencia (antes/después). |
+| `make_avatar.py` | Genera un **presentador avatar** (HeyGen) con lip-sync a la narración, para ponerlo como cam circular o recortado. Ver `references/presentador-avatar.md`. |
 | `music_bed.py` | Mete una cama de música 12 LU por debajo de la voz ya mezclada. |
 | `sfx_bed.py` | Sintetiza una cama sutil de sonido bajo la voz. |
 | `fix_loudness.py` | Normaliza la sonoridad del MP4 final al objetivo (−14 LUFS por defecto). |

@@ -91,6 +91,7 @@ Todo local, sin cuenta ni coste. Ver `references/instalacion.md`.
 | Voz clonada | Chatterbox multilingüe sobre `mlx-audio`. Ver `references/voz-clonada.md` | ElevenLabs, Resemble |
 | Transcripción con marcas | `hyperframes transcribe`, Whisper | TurboScribe, Otter |
 | Imagen de portada | ComfyUI local con Juggernaut-XL v9, por API. Ver `references/portadas.md` | Midjourney, Higgsfield |
+| Presentador avatar | Avatar que presenta con lip-sync a la narración (cam circular o recortado). `bin/make_avatar.py` + HeyGen (OAuth free). Ver `references/presentador-avatar.md` | — |
 | Montaje y animación | HyperFrames + GSAP en HTML | CapCut, Premiere |
 | Corte y sonido | ffmpeg | cualquier NLE |
 | Render | `hyperframes render` | export de CapCut |
